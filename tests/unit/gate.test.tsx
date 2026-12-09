@@ -8,6 +8,7 @@ describe("entry gate", () => {
     const enter = screen.getByRole("button", { name: "Enter" });
     expect(enter.textContent).toBe("Enter");
     expect(enter.closest(".pv-neon")?.querySelector("svg, img")).toBeNull();
+    expect(enter.closest(".glass-surface")).not.toBeNull();
   });
 
   it("shows the voice prompt first, and the Enter button sits bottom centre", () => {

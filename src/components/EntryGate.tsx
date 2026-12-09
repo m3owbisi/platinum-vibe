@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import GlassSurface from "./GlassSurface";
 import NeonButton from "./NeonButton";
 import SiriOrb from "./SiriOrb";
 import { useVoiceEnter } from "@/hooks/useVoiceEnter";
@@ -23,7 +24,9 @@ export default function EntryGate({ onEnter }: { onEnter: () => void }) {
       </button>
       <p className="gate__note" aria-live="polite">{note}</p>
       <div className="gate__enter">
-        <NeonButton label="Enter" active={spoken} onClick={onEnter} />
+        <GlassSurface width={198} height={92} borderRadius={46} backgroundOpacity={0.1} saturation={1.2}>
+          <NeonButton label="Enter" active={spoken} onClick={onEnter} />
+        </GlassSurface>
       </div>
     </section>
   );
