@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVRC — Gradient Background</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #F8F6FA; }
+
+  .field { position: fixed; inset: 0; overflow: hidden; background: #F8F6FA; }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    will-change: transform, opacity;
+  }
+
+  /* optional readability wash (same as the proposal decks) — off by default */
+  .scrim {
+    position: absolute; inset: 0; pointer-events: none; display: none;
+    background:
+      linear-gradient(105deg, #F8F6FA 0%, rgba(248,246,250,.94) 34%, rgba(248,246,250,.72) 56%, rgba(248,246,250,.30) 78%, rgba(248,246,250,0) 100%),
+      linear-gradient(to top, rgba(248,246,250,.88) 0%, rgba(248,246,250,.45) 16%, rgba(248,246,250,0) 34%);
+  }
+  .scrim.on { display: block; }
+</style>
+</head>
+<body>
+
+<div class="field" id="field">
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   SETTINGS
+   ═══════════════════════════════════════════════════════════════ */
+var SETTINGS = {
+  speed : 1,        // 1 = default drift; 0.5 = slower, 2 = faster
+  blur  : 110,      // softness in px
+  scrim : false,    // true = fade the left side to paper, like the decks
+  paper : "#F8F6FA"
+};
+
+/* Each blob: colour, base position (% of screen), size (% of screen width),
+   opacity, and how far / how fast it wanders. Periods are in seconds. */
+var BLOBS = [
+  { color: "#EFA9E2", x: 10, y: 4,  size: 62, opacity: .62, wander: 14, sizeSwing: .18, period: 46 },  // pink
+  { color: "indigo",  x: 96, y: 104, size: 66, opacity: .62, wander: 12, sizeSwing: .16, period: 58 },  // indigo
+  { color: "#4FC3E8", x: 94, y: 0,  size: 40, opacity: .20, wander: 16, sizeSwing: .22, period: 38 },  // cyan
+  { color: "#EFA9E2", x: 70, y: 60, size: 34, opacity: .28, wander: 18, sizeSwing: .25, period: 52 }   // soft pink accent
+];
+/* ═══════════════════════════════════════════════════════════════ */
+
+(function () {
+  var field = document.getElementById('field');
+  document.body.style.background = SETTINGS.paper;
+  field.style.background = SETTINGS.paper;
+  if (SETTINGS.scrim) document.getElementById('scrim').classList.add('on');
+
+  var INDIGO = 'radial-gradient(circle at 40% 40%, #5A56E0 0%, #5A56E0 40%, rgba(90,86,224,.22) 70%, rgba(90,86,224,0) 100%)';
+
+  var els = BLOBS.map(function (b, i) {
+    var el = document.createElement('div');
+    el.className = 'blob';
+    el.style.background = b.color === 'indigo' ? INDIGO : b.color;
+    el.style.filter = 'blur(' + SETTINGS.blur + 'px)';
+    // each blob gets its own random phase offsets so the motion never repeats in step
+    b.p = [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28];
+    field.insertBefore(el, document.getElementById('scrim'));
+    return el;
+  });
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var start = performance.now();
+
+  function frame(now) {
+    var t = (now - start) / 1000 * SETTINGS.speed;
+    var W = window.innerWidth, H = window.innerHeight;
+
+    BLOBS.forEach(function (b, i) {
+      var w = 2 * Math.PI / b.period;
+      // layered sines at unrelated frequencies = slow, organic, non-repeating drift
+      var dx = Math.sin(t * w + b.p[0]) * 0.65 + Math.sin(t * w * 0.37 + b.p[1]) * 0.35;
+      var dy = Math.cos(t * w * 0.83 + b.p[2]) * 0.6 + Math.sin(t * w * 0.29 + b.p[3]) * 0.4;
+      var s  = 1 + Math.sin(t * w * 0.61 + b.p[4]) * b.sizeSwing;
+      var o  = b.opacity * (0.85 + 0.15 * Math.sin(t * w * 0.47 + b.p[1]));
+
+      var size = b.size / 100 * Math.max(W, H);
+      var cx = (b.x + dx * b.wander) / 100 * W;
+      var cy = (b.y + dy * b.wander) / 100 * H;
+
+      var el = els[i];
+      el.style.width = el.style.height = size + 'px';
+      el.style.transform = 'translate(' + (cx - size / 2) + 'px,' + (cy - size / 2) + 'px) scale(' + s + ')';
+      el.style.opacity = o;
+    });
+
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.addEventListener('resize', function () { if (reduce) requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>
