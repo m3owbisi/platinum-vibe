@@ -7,7 +7,7 @@ describe("entry gate", () => {
     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
     const enter = screen.getByRole("button", { name: "Enter" });
     expect(enter.textContent).toBe("Enter");
-    expect(enter.querySelector(".glass-surface__content svg, .glass-surface__content img")).toBeNull();
+    expect(enter.closest(".pv-neon")?.querySelector("svg, img")).toBeNull();
   });
 
   it("shows the voice prompt first, and the Enter button sits bottom centre", () => {
@@ -27,6 +27,22 @@ describe("entry gate", () => {
     expect(screen.queryByRole("button", { name: "Enter" })).toBeNull();
     act(() => { vi.advanceTimersByTime(1500); });
     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "home");
+    vi.useRealTimers();
+  });
+
+  it("a spoken Enter plays the button animation, then starts the tour", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    class FakeRec { static last?: FakeRec; constructor() { FakeRec.last = this; } continuous = false; interimResults = false; lang = ""; onresult: (e: unknown) => void = () => {}; onerror = null; onend = null; start() {} abort() {} }
+    Object.assign(window, { SpeechRecognition: FakeRec });
+    Object.defineProperty(navigator, "mediaDevices", { configurable: true, value: { getUserMedia: () => Promise.resolve({ getTracks: () => [] }) } });
+    const { container } = render(<HeroSection />);
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: /microphone/i })); });
+    act(() => { FakeRec.last?.onresult({ resultIndex: 0, results: [[{ transcript: "enter" }]] }); });
+    expect(container.querySelector(".pv-neon")).toHaveAttribute("data-active", "true");
+    expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
+    act(() => { vi.advanceTimersByTime(800); });
+    expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "splash");
+    delete (window as { SpeechRecognition?: unknown }).SpeechRecognition;
     vi.useRealTimers();
   });
 

@@ -1,16 +1,19 @@
 "use client";
-import { useRef } from "react";
-import GlassSurface from "./GlassSurface";
+import { useRef, useState } from "react";
+import NeonButton from "./NeonButton";
 import SiriOrb from "./SiriOrb";
 import { useVoiceEnter } from "@/hooks/useVoiceEnter";
 
+// Lets the button's hover animation play before a spoken "Enter" moves on.
+const VOICE_DELAY_MS = 700;
 const PROMPT = "Tap orb for voice \u00b7 Say \u201cEnter\u201d";
 
-// First screen: tap the orb to allow the mic, then click Enter or say "Enter".
+// First screen: tap the orb to allow the mic, then click Enter or say "Enter" (the button animates, then the tour starts).
 // While listening the orb pulses with the voice and the heard words replace the prompt.
 export default function EntryGate({ onEnter }: { onEnter: () => void }) {
   const orbRef = useRef<HTMLDivElement>(null);
-  const { state, heard, start } = useVoiceEnter(onEnter, orbRef);
+  const [spoken, setSpoken] = useState(false);
+  const { state, heard, start } = useVoiceEnter(() => { setSpoken(true); setTimeout(onEnter, VOICE_DELAY_MS); }, orbRef);
   const note = state === "denied" ? "Microphone is blocked" : state === "unsupported" ? "Voice is not supported here" : heard || PROMPT;
 
   return (
@@ -19,11 +22,9 @@ export default function EntryGate({ onEnter }: { onEnter: () => void }) {
         <SiriOrb rootRef={orbRef} size="280px" />
       </button>
       <p className="gate__note" aria-live="polite">{note}</p>
-      <button type="button" className="gate__enter" onClick={onEnter}>
-        <GlassSurface width={176} height={56} borderRadius={28} backgroundOpacity={0.1} saturation={1.2}>
-          <span className="gate__enter-label">Enter</span>
-        </GlassSurface>
-      </button>
+      <div className="gate__enter">
+        <NeonButton label="Enter" active={spoken} onClick={onEnter} />
+      </div>
     </section>
   );
 }

@@ -79,14 +79,12 @@ a { color: inherit; text-decoration: none; }
 .viewport[data-phase="splash"] .reveal { opacity: 0; transform: translateY(calc(24 * var(--u))); }
 .viewport[data-phase="splash"] .logo-brand { transform: translate(calc(807.5 * var(--u)), calc(438 * var(--u))) scale(2.7182); }
 
-/* Entry gate: orb + glass Enter button over the page gradient */
+/* Entry gate: orb + neon Enter button over the page gradient */
 @property --pv-orb-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .gate { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
 .gate__orb { border: 0; background: none; padding: 0; border-radius: 50%; cursor: pointer; }
-.gate__orb:focus-visible, .gate__enter:focus-visible { outline: 2px solid #5A56E0; outline-offset: 4px; }
-.gate__enter { position: absolute; left: 50%; bottom: calc(48px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); border: 0; background: none; padding: 0; border-radius: 28px; cursor: pointer; transition: transform .25s ease; }
-.gate__enter:active { transform: translateX(-50%) scale(.97); }
-.gate__enter-label { font: 600 20px/1 "Roboto Condensed", sans-serif; letter-spacing: .02em; color: #1b1a1f; }
+.gate__orb:focus-visible { outline: 2px solid #5A56E0; outline-offset: 4px; }
+.gate__enter { position: absolute; left: 50%; bottom: calc(48px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); }
 .gate__note { min-height: 28px; max-width: 80vw; font: 400 22px/28px "Roboto Condensed", sans-serif; letter-spacing: .01em; color: rgba(27, 26, 31, .6); text-align: center; }
 
 .pv-orb { --amp: 0; position: relative; width: min(var(--orb-size), 42vmin); height: min(var(--orb-size), 42vmin); }
