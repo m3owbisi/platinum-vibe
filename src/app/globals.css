@@ -79,13 +79,13 @@ a { color: inherit; text-decoration: none; }
 .viewport[data-phase="splash"] .reveal { opacity: 0; transform: translateY(calc(24 * var(--u))); }
 .viewport[data-phase="splash"] .logo-brand { transform: translate(calc(807.5 * var(--u)), calc(438 * var(--u))) scale(2.7182); }
 
-/* Entry gate: orb + neon Enter button over the page gradient */
+/* Entry gate: orb + glass Enter button over the page gradient */
 @property --pv-orb-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .gate { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
 .gate__orb { border: 0; background: none; padding: 0; border-radius: 50%; cursor: pointer; }
 .gate__orb:focus-visible { outline: 2px solid #5A56E0; outline-offset: 4px; }
-.gate__enter { position: absolute; left: 50%; bottom: calc(48px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); }
 .gate__note { min-height: 28px; max-width: 80vw; font: 400 22px/28px "Roboto Condensed", sans-serif; letter-spacing: .01em; color: rgba(27, 26, 31, .6); text-align: center; }
+.gate__enter { position: absolute; left: 50%; bottom: calc(clamp(28px, 6dvh, 56px) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); }
 
 .pv-orb { --amp: 0; position: relative; width: min(var(--orb-size), 42vmin); height: min(var(--orb-size), 42vmin); }
 .pv-orb__clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; clip-path: circle(50% at 50% 50%); isolation: isolate; transform: scale(calc(1 + var(--amp) * .12)); transition: transform .08s linear; }

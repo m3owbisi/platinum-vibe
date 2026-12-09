@@ -1,0 +1,64 @@
+/* Lighter Siri-orb colours looping inside the glass; SpecularButton draws only the metallic stroke around the pill. */
+@property --pv-glass-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.gate__enter .glass-surface { overflow: visible; }
+.gate__enter .glass-surface__content { padding: 0; }
+
+.specular-button.pv-glass-enter {
+  --c1: oklch(88% 0.1 350);
+  --c2: oklch(90% 0.08 200);
+  --c3: oklch(88% 0.09 280);
+  --c4: oklch(91% 0.07 230);
+
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font: 600 clamp(1rem, 2.2vmin, 1.15rem) "Roboto Condensed", sans-serif;
+  letter-spacing: 0.12rem;
+  color: rgba(27, 26, 31, 0.72);
+  text-shadow: 0 1px 3px #fff;
+  transition: transform 0.3s ease;
+}
+
+.pv-glass-enter .specular-button__label {
+  position: static;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.pv-glass-enter__tint {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  clip-path: inset(0 round 999px);
+  opacity: 0.6;
+  filter: blur(10px) saturate(1.2);
+  background:
+    conic-gradient(from calc(var(--pv-glass-angle) * 2) at 25% 70%, var(--c3), transparent 20% 80%, var(--c3)),
+    conic-gradient(from calc(var(--pv-glass-angle) * 2) at 45% 75%, var(--c2), transparent 30% 60%, var(--c2)),
+    conic-gradient(from calc(var(--pv-glass-angle) * -3) at 80% 20%, var(--c1), transparent 40% 60%, var(--c1)),
+    conic-gradient(from calc(var(--pv-glass-angle) * 1.5) at 60% 35%, var(--c4), transparent 25% 75%, var(--c4));
+  animation: pv-glass-spin 14s linear infinite;
+  transition: opacity 0.3s ease;
+}
+
+.pv-glass-enter__text { position: relative; z-index: 2; }
+
+.specular-button.pv-glass-enter:focus-visible { outline: 2px solid #5a56e0; outline-offset: -4px; }
+.specular-button.pv-glass-enter:hover, .specular-button.pv-glass-enter[data-active="true"] { transform: scale(1.06); }
+.specular-button.pv-glass-enter:active { transform: scale(0.96); }
+.pv-glass-enter:hover .pv-glass-enter__tint, .pv-glass-enter[data-active="true"] .pv-glass-enter__tint { opacity: 0.95; }
+
+@keyframes pv-glass-spin { to { --pv-glass-angle: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-glass-enter__tint { animation: none; }
+}

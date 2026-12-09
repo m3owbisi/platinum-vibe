@@ -7,7 +7,7 @@ describe("entry gate", () => {
     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
     const enter = screen.getByRole("button", { name: "Enter" });
     expect(enter.textContent).toBe("Enter");
-    expect(enter.closest(".pv-neon")?.querySelector("svg, img")).toBeNull();
+    expect(enter.closest(".pv-glass-enter")?.querySelector("svg, img")).toBeNull();
     expect(enter.closest(".glass-surface")).not.toBeNull();
   });
 
@@ -39,9 +39,9 @@ describe("entry gate", () => {
     const { container } = render(<HeroSection />);
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /microphone/i })); });
     act(() => { FakeRec.last?.onresult({ resultIndex: 0, results: [[{ transcript: "enter" }]] }); });
-    expect(container.querySelector(".pv-neon")).toHaveAttribute("data-active", "true");
+    expect(container.querySelector(".pv-glass-enter")).toHaveAttribute("data-active", "true");
     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
-    act(() => { vi.advanceTimersByTime(800); });
+    act(() => { vi.advanceTimersByTime(1200); });
     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "splash");
     delete (window as { SpeechRecognition?: unknown }).SpeechRecognition;
     vi.useRealTimers();

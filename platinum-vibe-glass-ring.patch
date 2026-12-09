@@ -1,0 +1,97 @@
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 40962e5..b3a824e 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -84,7 +84,6 @@ a { color: inherit; text-decoration: none; }
+ .gate { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+ .gate__orb { border: 0; background: none; padding: 0; border-radius: 50%; cursor: pointer; }
+ .gate__orb:focus-visible { outline: 2px solid #5A56E0; outline-offset: 4px; }
+-.gate__enter { position: absolute; left: 50%; bottom: calc(48px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); }
+ .gate__note { min-height: 28px; max-width: 80vw; font: 400 22px/28px "Roboto Condensed", sans-serif; letter-spacing: .01em; color: rgba(27, 26, 31, .6); text-align: center; }
+ 
+ .pv-orb { --amp: 0; position: relative; width: min(var(--orb-size), 42vmin); height: min(var(--orb-size), 42vmin); }
+diff --git a/src/components/EntryGate.tsx b/src/components/EntryGate.tsx
+index 13d08a6..0578324 100644
+--- a/src/components/EntryGate.tsx
++++ b/src/components/EntryGate.tsx
+@@ -5,8 +5,8 @@ import GlassEnter from "./GlassEnter";
+ import SiriOrb from "./SiriOrb";
+ import { useVoiceEnter } from "@/hooks/useVoiceEnter";
+ 
+-// Lets the button's hover animation play before a spoken "Enter" moves on.
+-const VOICE_DELAY_MS = 700;
++// Lets one lap of the button's border animation play before a spoken "Enter" moves on.
++const VOICE_DELAY_MS = 1100;
+ const PROMPT = "Tap orb for voice \u00b7 Say \u201cEnter\u201d";
+ 
+ // First screen: tap the orb to allow the mic, then click Enter or say "Enter" (the button animates, then the tour starts).
+diff --git a/src/components/GlassEnter.css b/src/components/GlassEnter.css
+index 12dc6d3..7bd006e 100644
+--- a/src/components/GlassEnter.css
++++ b/src/components/GlassEnter.css
+@@ -1,11 +1,14 @@
+ /* Lighter Siri-orb colours looping inside the glass (same conic mesh as .pv-orb, advanced by its own angle). */
+ @property --pv-glass-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
++@property --pv-ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+ 
+ .pv-glass-enter {
+   --c1: oklch(88% 0.1 350);
+   --c2: oklch(90% 0.08 200);
+   --c3: oklch(88% 0.09 280);
+   --c4: oklch(91% 0.07 230);
++  --pv-gray: rgba(27, 26, 31, 0.6); /* the prompt text gray */
++  --pv-ring: 2px;
+ 
+   position: relative;
+   isolation: isolate;
+@@ -38,13 +41,36 @@
+   transition: opacity 0.3s ease;
+ }
+ 
++/* Border stroke in the prompt gray; while hovered, pressed or hearing "Enter" a gray arc runs around it. */
++.pv-glass-enter::after {
++  content: "";
++  position: absolute;
++  inset: 0;
++  padding: var(--pv-ring);
++  border-radius: inherit;
++  pointer-events: none;
++  background: var(--pv-gray);
++  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
++  -webkit-mask-composite: xor;
++  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
++}
++
++.pv-glass-enter:hover::after,
++.pv-glass-enter:active::after,
++.pv-glass-enter[data-active="true"]::after {
++  --pv-ring: 3px;
++  background: conic-gradient(from var(--pv-ring-angle), rgba(27, 26, 31, 0.15) 0 50%, rgba(27, 26, 31, 0.95));
++  animation: pv-ring-spin 1s linear infinite;
++}
++
+ .pv-glass-enter:focus-visible { outline: 2px solid #5a56e0; outline-offset: -4px; }
+ .pv-glass-enter:hover, .pv-glass-enter[data-active="true"] { transform: scale(1.06); }
+ .pv-glass-enter:active { transform: scale(0.96); }
+ .pv-glass-enter:hover .pv-glass-enter__tint, .pv-glass-enter[data-active="true"] .pv-glass-enter__tint { opacity: 0.95; }
+ 
+ @keyframes pv-glass-spin { to { --pv-glass-angle: 360deg; } }
++@keyframes pv-ring-spin { to { --pv-ring-angle: 360deg; } }
+ 
+ @media (prefers-reduced-motion: reduce) {
+-  .pv-glass-enter__tint { animation: none; }
++  .pv-glass-enter__tint, .pv-glass-enter::after { animation: none; }
+ }
+diff --git a/tests/unit/gate.test.tsx b/tests/unit/gate.test.tsx
+index 3dfa104..f85ccec 100644
+--- a/tests/unit/gate.test.tsx
++++ b/tests/unit/gate.test.tsx
+@@ -41,7 +41,7 @@ describe("entry gate", () => {
+     act(() => { FakeRec.last?.onresult({ resultIndex: 0, results: [[{ transcript: "enter" }]] }); });
+     expect(container.querySelector(".pv-glass-enter")).toHaveAttribute("data-active", "true");
+     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
+-    act(() => { vi.advanceTimersByTime(800); });
++    act(() => { vi.advanceTimersByTime(1200); });
+     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "splash");
+     delete (window as { SpeechRecognition?: unknown }).SpeechRecognition;
+     vi.useRealTimers();
