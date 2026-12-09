@@ -1,0 +1,373 @@
+diff --git a/src/app/globals.css b/src/app/globals.css
+index abcb7c96ca32b86e9afbed2dee093d8d898bc40b..b8ad2407bc42a6f310814e822815518b8a39ca1b 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -74,10 +74,48 @@ a { color: inherit; text-decoration: none; }
+ 
+ /* Intro: logo starts centred and large (Figma Frame 1), then docks top-left while the scene fades in */
+ .reveal { transition: opacity .8s ease calc(.5s + var(--d, 0s)), transform .8s cubic-bezier(.2, .9, .2, 1) calc(.5s + var(--d, 0s)); }
+-.viewport[data-phase="splash"] .bg { clip-path: circle(0 at 50% 50%); }
++.viewport[data-phase="gate"] .navbar, .viewport[data-phase="gate"] .credit { visibility: hidden; }
++.viewport[data-phase="gate"] .reveal { opacity: 0; }
+ .viewport[data-phase="splash"] .reveal { opacity: 0; transform: translateY(calc(24 * var(--u))); }
+ .viewport[data-phase="splash"] .logo-brand { transform: translate(calc(807.5 * var(--u)), calc(438 * var(--u))) scale(2.7182); }
+ 
++/* Entry gate: orb + glass Enter button over the page gradient */
++@property --pv-orb-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
++.gate { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
++.gate__orb { border: 0; background: none; padding: 0; border-radius: 50%; cursor: pointer; }
++.gate__orb:focus-visible, .gate__enter:focus-visible { outline: 2px solid #5A56E0; outline-offset: 4px; }
++.gate__enter {
++  min-width: 168px; padding: 14px 40px; border-radius: 999px; cursor: pointer;
++  font: 600 20px/1 "Roboto Condensed", sans-serif; letter-spacing: .02em; color: #1b1a1f;
++  background: rgba(255, 255, 255, .22); border: 1px solid rgba(255, 255, 255, .6);
++  backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
++  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 6px 24px rgba(90, 86, 224, .12);
++  transition: background .25s ease, transform .25s ease;
++}
++.gate__enter:hover { background: rgba(255, 255, 255, .34); }
++.gate__enter:active { transform: scale(.97); }
++.gate__heard { min-height: 24px; max-width: 80vw; font: 400 16px/24px "Roboto Condensed", sans-serif; color: #1b1a1f; text-align: center; }
++
++.pv-orb { --amp: 0; position: relative; width: min(var(--orb-size), 42vmin); height: min(var(--orb-size), 42vmin); }
++.pv-orb__clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; clip-path: circle(50% at 50% 50%); isolation: isolate; transform: scale(calc(1 + var(--amp) * .12)); transition: transform .08s linear; }
++.pv-orb__disc { position: absolute; inset: 0; display: grid; grid-template-areas: "stack"; border-radius: 50%; overflow: hidden; background: var(--bg); }
++.pv-orb__disc::before, .pv-orb__disc::after { content: ""; display: block; grid-area: stack; width: 100%; height: 100%; border-radius: 50%; }
++.pv-orb__disc::before {
++  background:
++    conic-gradient(from calc(var(--pv-orb-angle) * 2) at 25% 70%, var(--c3), transparent 20% 80%, var(--c3)),
++    conic-gradient(from calc(var(--pv-orb-angle) * 2) at 45% 75%, var(--c2), transparent 30% 60%, var(--c2)),
++    conic-gradient(from calc(var(--pv-orb-angle) * -3) at 80% 20%, var(--c1), transparent 40% 60%, var(--c1)),
++    conic-gradient(from calc(var(--pv-orb-angle) * 1.5) at 60% 35%, var(--c4), transparent 25% 75%, var(--c4)),
++    conic-gradient(from calc(var(--pv-orb-angle) * 2) at 15% 5%, var(--c2), transparent 10% 90%, var(--c2)),
++    conic-gradient(from calc(var(--pv-orb-angle) * 1) at 20% 80%, var(--c1), transparent 10% 90%, var(--c1)),
++    conic-gradient(from calc(var(--pv-orb-angle) * -2) at 85% 10%, var(--c3), transparent 20% 80%, var(--c3));
++  box-shadow: inset var(--bg) 0 0 var(--orb-shadow) calc(var(--orb-shadow) * .2);
++  filter: blur(calc(var(--orb-blur) * (1 - var(--amp) * .45))) contrast(var(--orb-contrast)) saturate(1.4);
++  animation: pv-orb-spin var(--orb-dur) linear infinite;
++}
++.pv-orb__disc::after { background-image: radial-gradient(circle at center, var(--bg) var(--orb-dot), transparent var(--orb-dot)); background-size: calc(var(--orb-dot) * 2) calc(var(--orb-dot) * 2); opacity: .24; pointer-events: none; mask-image: radial-gradient(black 25%, transparent 75%); }
++@keyframes pv-orb-spin { to { --pv-orb-angle: 360deg; } }
++
+ /* Landscape-first: portrait phones/tablets get a rotate prompt instead of a layout */
+ .rotate { display: none; }
+ @media (orientation: portrait) and (max-width: 1100px) {
+@@ -92,11 +130,12 @@ a { color: inherit; text-decoration: none; }
+ 
+ @media (prefers-reduced-motion: reduce) {
+   .viewport *, .viewport { transition: none !important; animation: none !important; }
+-  .viewport[data-phase="splash"] .bg { clip-path: none; }
+   .lp-letter, .lp-tag { opacity: 1; }
+   .lp-word { clip-path: none; }
+   .lp-shine { display: none; }
+   .viewport[data-phase="splash"] .reveal { opacity: 1; transform: none; }
+   .viewport[data-phase="splash"] .logo-brand { transform: none; }
+   .rotate svg { animation: none; }
++  .pv-orb__disc::before { animation: none; }
++  .pv-orb__clip { transition: none; }
+ }
+diff --git a/src/components/EntryGate.tsx b/src/components/EntryGate.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ca0a02213d63d172a92827c8dbad2c64d42b890
+--- /dev/null
++++ b/src/components/EntryGate.tsx
+@@ -0,0 +1,21 @@
++"use client";
++import { useRef } from "react";
++import SiriOrb from "./SiriOrb";
++import { useVoiceEnter } from "@/hooks/useVoiceEnter";
++
++// First screen: tap the orb to allow the mic, then click Enter or say "Enter".
++export default function EntryGate({ onEnter }: { onEnter: () => void }) {
++  const orbRef = useRef<HTMLDivElement>(null);
++  const { state, heard, start } = useVoiceEnter(onEnter, orbRef);
++  const note = state === "denied" ? "Microphone is blocked" : state === "unsupported" ? "Voice is not supported here" : heard;
++
++  return (
++    <section className="gate" aria-label="Enter Platinum VIBE">
++      <button type="button" className="gate__orb" aria-label="Allow microphone for voice entry" data-state={state} onClick={() => void start()}>
++        <SiriOrb rootRef={orbRef} />
++      </button>
++      <button type="button" className="gate__enter" onClick={onEnter}>Enter</button>
++      <p className="gate__heard" aria-live="polite">{note}</p>
++    </section>
++  );
++}
+diff --git a/src/components/HeroSection.tsx b/src/components/HeroSection.tsx
+index b0152ba3d0ca323e5dbbbf968c6a1be32eb19d01..26bb3ae56b6cc472bcabba1bf5f22cfadac85c68 100644
+--- a/src/components/HeroSection.tsx
++++ b/src/components/HeroSection.tsx
+@@ -1,22 +1,30 @@
+ "use client";
+-import { useEffect, useRef, useState, type CSSProperties } from "react";
++import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+ import Image from "next/image";
+ import Link from "next/link";
+ import { useProject } from "@/hooks/useProject";
++import EntryGate from "./EntryGate";
+ import Navbar from "./Navbar";
+ import TiltedCard, { TiltedCardLayer } from "./TiltedCard";
+ import TvrcCredit from "./TvrcCredit";
+ 
+ export default function HeroSection() {
+   const project = useProject();
+-  const [phase, setPhase] = useState<"splash" | "home">("splash");
++  const [phase, setPhase] = useState<"gate" | "splash" | "home">("gate");
+   const bentoRef = useRef<HTMLElement>(null);
+   const bgRef = useRef<HTMLDivElement>(null);
+ 
++  const enter = useCallback(() => {
++    // Fullscreen needs a click/tap; when "Enter" is spoken the browser may refuse it, and the tour still starts.
++    document.documentElement.requestFullscreen?.().catch(() => {});
++    setPhase((p) => (p === "gate" ? "splash" : p));
++  }, []);
++
+   useEffect(() => {
++    if (phase !== "splash") return undefined;
+     const t = setTimeout(() => setPhase("home"), 1400);
+     return () => clearTimeout(t);
+-  }, []);
++  }, [phase]);
+ 
+   useEffect(() => {
+     const root = bentoRef.current;
+@@ -155,10 +163,11 @@ export default function HeroSection() {
+   return (
+     <div className="viewport" data-phase={phase}>
+       <div ref={bgRef} className="bg" />
++      {phase === "gate" && <EntryGate onEnter={enter} />}
+       <div className="stage">
+         <div className="canvas">
+           <h1 className="sr-only">{project.name}, {project.tagline}</h1>
+-          <Navbar />
++          <Navbar key={phase === "gate" ? "gate" : "tour"} />
+           <main>
+             <nav ref={bentoRef} className="bento" aria-label="Tour sections">
+               {project.cards.map((c, i) => (
+diff --git a/src/components/SiriOrb.tsx b/src/components/SiriOrb.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..0fbd7bb87160903f17eaceecf44009c80a9cabb6
+--- /dev/null
++++ b/src/components/SiriOrb.tsx
+@@ -0,0 +1,44 @@
++import type { CSSProperties, Ref } from "react";
++
++// Port of the 21st.dev Siri Orb (conic-gradient mesh, pure CSS). Styles live in globals.css (.pv-orb*).
++// `--amp` (0..1) is written from outside every frame, so the live mic level never re-renders React.
++export interface SiriOrbProps {
++  size?: string;
++  animationDuration?: number;
++  colors?: { bg?: string; c1?: string; c2?: string; c3?: string; c4?: string };
++  rootRef?: Ref<HTMLDivElement>;
++}
++
++// Pink + purple palette
++const DEFAULTS = {
++  bg: "oklch(95% 0.03 320)",
++  c1: "oklch(72% 0.22 350)",
++  c2: "oklch(78% 0.14 305)",
++  c3: "oklch(55% 0.22 295)",
++  c4: "oklch(75% 0.2 335)",
++};
++
++export default function SiriOrb({ size = "260px", animationDuration = 14, colors, rootRef }: SiriOrbProps) {
++  const c = { ...DEFAULTS, ...colors };
++  const px = Number.parseFloat(size);
++  const style = {
++    "--orb-size": size,
++    "--bg": c.bg,
++    "--c1": c.c1,
++    "--c2": c.c2,
++    "--c3": c.c3,
++    "--c4": c.c4,
++    "--orb-dur": `${animationDuration}s`,
++    "--orb-blur": `${Math.max(px * 0.015, 4)}px`,
++    "--orb-contrast": Math.max(px * 0.008, 1.5),
++    "--orb-dot": `${Math.max(px * 0.008, 0.1)}px`,
++    "--orb-shadow": `${Math.max(px * 0.008, 2)}px`,
++  } as CSSProperties;
++  return (
++    <div ref={rootRef} className="pv-orb" style={style} aria-hidden="true">
++      <div className="pv-orb__clip">
++        <div className="pv-orb__disc" />
++      </div>
++    </div>
++  );
++}
+diff --git a/src/hooks/useVoiceEnter.ts b/src/hooks/useVoiceEnter.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f845ba0e308cf542347ee3d058fed34319ded0a
+--- /dev/null
++++ b/src/hooks/useVoiceEnter.ts
+@@ -0,0 +1,117 @@
++"use client";
++import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
++
++// Mic level drives `--amp` on levelRef (orb pulse); live transcript streams while listening; saying "enter" fires onEnter once.
++interface Rec {
++  continuous: boolean;
++  interimResults: boolean;
++  lang: string;
++  onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
++  onerror: ((e: { error: string }) => void) | null;
++  onend: (() => void) | null;
++  start(): void;
++  abort(): void;
++}
++type RecCtor = new () => Rec;
++type SpeechWindow = Window & { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor; AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
++
++export type VoiceState = "off" | "asking" | "listening" | "denied" | "unsupported";
++const ENTER = /\benter\b/i;
++
++export function useVoiceEnter(onEnter: () => void, levelRef: RefObject<HTMLElement | null>) {
++  const [state, setState] = useState<VoiceState>("off");
++  const [heard, setHeard] = useState("");
++  const alive = useRef(false);
++  const fired = useRef(false);
++  const cleanup = useRef<() => void>(() => {});
++  const onEnterRef = useRef(onEnter);
++  useEffect(() => { onEnterRef.current = onEnter; });
++
++  const stop = useCallback(() => {
++    alive.current = false;
++    cleanup.current();
++    cleanup.current = () => {};
++    levelRef.current?.style.setProperty("--amp", "0");
++    setState((s) => (s === "denied" || s === "unsupported" ? s : "off"));
++    setHeard("");
++  }, [levelRef]);
++
++  const start = useCallback(async () => {
++    if (alive.current) return;
++    const w = window as SpeechWindow;
++    const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
++    if (!Ctor || !navigator.mediaDevices?.getUserMedia) { setState("unsupported"); return; }
++    alive.current = true;
++    setState("asking");
++    let stream: MediaStream;
++    try {
++      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
++    } catch {
++      alive.current = false;
++      setState("denied");
++      return;
++    }
++    if (!alive.current) { stream.getTracks().forEach((t) => t.stop()); return; }
++
++    const Audio = w.AudioContext ?? w.webkitAudioContext;
++    const ctx = Audio ? new Audio() : null;
++    let raf = 0;
++    if (ctx) {
++      const analyser = ctx.createAnalyser();
++      analyser.fftSize = 512;
++      ctx.createMediaStreamSource(stream).connect(analyser);
++      const buf = new Uint8Array(analyser.fftSize);
++      let level = 0;
++      const tick = () => {
++        analyser.getByteTimeDomainData(buf);
++        let sum = 0;
++        for (const v of buf) sum += ((v - 128) / 128) ** 2;
++        level += (Math.min(1, Math.sqrt(sum / buf.length) * 5) - level) * 0.25;
++        levelRef.current?.style.setProperty("--amp", level.toFixed(3));
++        raf = requestAnimationFrame(tick);
++      };
++      tick();
++    }
++
++    const rec = new Ctor();
++    rec.continuous = true;
++    rec.interimResults = true;
++    rec.lang = "en-IN";
++    rec.onresult = (e) => {
++      let text = "";
++      for (let i = 0; i < e.results.length; i++) text += `${e.results[i][0].transcript} `;
++      text = text.trim();
++      setHeard(text.slice(-48));
++      if (!fired.current && ENTER.test(text)) {
++        fired.current = true;
++        stop();
++        onEnterRef.current();
++      }
++    };
++    rec.onerror = (e) => {
++      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
++        alive.current = false;
++        setState("denied");
++      }
++    };
++    // Chrome ends a session after silence; keep listening until stopped.
++    rec.onend = () => {
++      if (!alive.current) return;
++      setHeard("");
++      try { rec.start(); } catch { /* already started */ }
++    };
++    cleanup.current = () => {
++      rec.onend = null;
++      rec.abort();
++      cancelAnimationFrame(raf);
++      stream.getTracks().forEach((t) => t.stop());
++      void ctx?.close();
++    };
++    try { rec.start(); } catch { /* already started */ }
++    setState("listening");
++  }, [levelRef, stop]);
++
++  useEffect(() => () => stop(), [stop]);
++
++  return { state, heard, start, stop };
++}
+diff --git a/tests/setup.ts b/tests/setup.ts
+index f149f27ae4bbd7cc4f6253570176a4fce144ef95..c6d1fd35fc32939488e27ba0948c396111ec27d3 100644
+--- a/tests/setup.ts
++++ b/tests/setup.ts
+@@ -1 +1,6 @@
+ import "@testing-library/jest-dom/vitest";
++
++// jsdom lacks these; HeroSection and TiltedCard need them (ResizeObserver, IntersectionObserver, matchMedia).
++globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
++globalThis.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } } as unknown as typeof IntersectionObserver;
++window.matchMedia ??= ((query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
+diff --git a/tests/unit/gate.test.tsx b/tests/unit/gate.test.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..21ae2ce04701c8c7737269fb5352f463293d1945
+--- /dev/null
++++ b/tests/unit/gate.test.tsx
+@@ -0,0 +1,37 @@
++import { act, fireEvent, render, screen } from "@testing-library/react";
++import HeroSection from "@/components/HeroSection";
++
++describe("entry gate", () => {
++  it("starts on the gate with a plain, icon-free, title-case Enter button", () => {
++    const { container } = render(<HeroSection />);
++    expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
++    const enter = screen.getByRole("button", { name: "Enter" });
++    expect(enter.textContent).toBe("Enter");
++    expect(enter.querySelector("svg, img")).toBeNull();
++  });
++
++  it("shows no helper label until something is heard", () => {
++    render(<HeroSection />);
++    expect(screen.queryByText(/tap orb|listening|say/i)).toBeNull();
++  });
++
++  it("clicking Enter asks for fullscreen, leaves the gate, then reaches home", () => {
++    vi.useFakeTimers();
++    const fs = vi.fn(() => Promise.resolve());
++    document.documentElement.requestFullscreen = fs;
++    const { container } = render(<HeroSection />);
++    fireEvent.click(screen.getByRole("button", { name: "Enter" }));
++    expect(fs).toHaveBeenCalledTimes(1);
++    expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "splash");
++    expect(screen.queryByRole("button", { name: "Enter" })).toBeNull();
++    act(() => { vi.advanceTimersByTime(1500); });
++    expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "home");
++    vi.useRealTimers();
++  });
++
++  it("tapping the orb without speech support says so instead of failing silently", async () => {
++    render(<HeroSection />);
++    fireEvent.click(screen.getByRole("button", { name: /microphone/i }));
++    expect(await screen.findByText("Voice is not supported here")).toBeInTheDocument();
++  });
++});

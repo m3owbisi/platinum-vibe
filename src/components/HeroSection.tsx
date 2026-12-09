@@ -1,22 +1,30 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useProject } from "@/hooks/useProject";
+import EntryGate from "./EntryGate";
 import Navbar from "./Navbar";
 import TiltedCard, { TiltedCardLayer } from "./TiltedCard";
 import TvrcCredit from "./TvrcCredit";
 
 export default function HeroSection() {
   const project = useProject();
-  const [phase, setPhase] = useState<"splash" | "home">("splash");
+  const [phase, setPhase] = useState<"gate" | "splash" | "home">("gate");
   const bentoRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
 
+  const enter = useCallback(() => {
+    // Fullscreen needs a click/tap; when "Enter" is spoken the browser may refuse it, and the tour still starts.
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    setPhase((p) => (p === "gate" ? "splash" : p));
+  }, []);
+
   useEffect(() => {
+    if (phase !== "splash") return undefined;
     const t = setTimeout(() => setPhase("home"), 1400);
     return () => clearTimeout(t);
-  }, []);
+  }, [phase]);
 
   useEffect(() => {
     const root = bentoRef.current;
@@ -155,10 +163,11 @@ export default function HeroSection() {
   return (
     <div className="viewport" data-phase={phase}>
       <div ref={bgRef} className="bg" />
+      {phase === "gate" && <EntryGate onEnter={enter} />}
       <div className="stage">
         <div className="canvas">
           <h1 className="sr-only">{project.name}, {project.tagline}</h1>
-          <Navbar />
+          <Navbar key={phase === "gate" ? "gate" : "tour"} />
           <main>
             <nav ref={bentoRef} className="bento" aria-label="Tour sections">
               {project.cards.map((c, i) => (
