@@ -7,12 +7,13 @@ describe("entry gate", () => {
     expect(container.querySelector(".viewport")).toHaveAttribute("data-phase", "gate");
     const enter = screen.getByRole("button", { name: "Enter" });
     expect(enter.textContent).toBe("Enter");
-    expect(enter.querySelector("svg, img")).toBeNull();
+    expect(enter.querySelector(".glass-surface__content svg, .glass-surface__content img")).toBeNull();
   });
 
-  it("shows no helper label until something is heard", () => {
-    render(<HeroSection />);
-    expect(screen.queryByText(/tap orb|listening|say/i)).toBeNull();
+  it("shows the voice prompt first, and the Enter button sits bottom centre", () => {
+    const { container } = render(<HeroSection />);
+    expect(screen.getByText(/tap orb for voice/i)).toHaveTextContent("Tap orb for voice \u00b7 Say \u201cEnter\u201d");
+    expect(container.querySelector(".gate__enter")).not.toBeNull();
   });
 
   it("clicking Enter asks for fullscreen, leaves the gate, then reaches home", () => {

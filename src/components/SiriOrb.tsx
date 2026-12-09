@@ -9,13 +9,13 @@ export interface SiriOrbProps {
   rootRef?: Ref<HTMLDivElement>;
 }
 
-// Pink + purple palette
+// Default palette of the 21st.dev Siri Orb (lavender, cyan, pink)
 const DEFAULTS = {
-  bg: "oklch(95% 0.03 320)",
-  c1: "oklch(72% 0.22 350)",
-  c2: "oklch(78% 0.14 305)",
-  c3: "oklch(55% 0.22 295)",
-  c4: "oklch(75% 0.2 335)",
+  bg: "oklch(95% 0.02 264.695)",
+  c1: "oklch(75% 0.15 350)",
+  c2: "oklch(80% 0.12 200)",
+  c3: "oklch(78% 0.14 280)",
+  c4: "oklch(82% 0.11 230)",
 };
 
 export default function SiriOrb({ size = "260px", animationDuration = 14, colors, rootRef }: SiriOrbProps) {
