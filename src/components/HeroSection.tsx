@@ -185,8 +185,8 @@ export default function HeroSection() {
                     showTooltip={false}
                     intro={false}
                   >
-                    <Image src={c.image} alt="" fill sizes="50vw" loading="eager" className="chroma-mono" />
-                    <Image src={c.image} alt="" fill sizes="50vw" loading="eager" className="chroma-color" aria-hidden="true" />
+                    <Image src={c.image} alt="" fill sizes="50vw" loading="eager" className="chroma-mono" unoptimized />
+                    <Image src={c.image} alt="" fill sizes="50vw" loading="eager" className="chroma-color" aria-hidden="true" unoptimized />
                     <span className="chroma-card-glow" aria-hidden="true" />
                     <TiltedCardLayer depth={28}>
                       <div className="card__label">

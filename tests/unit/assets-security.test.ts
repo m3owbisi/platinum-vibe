@@ -11,9 +11,17 @@ describe("assets", () => {
     const bad = walk("public").filter((f) => /\.(jpe?g|png)$/i.test(f) && !f.startsWith(join("public", "icons")));
     expect(bad).toEqual([]);
   });
-  it("every image referenced by project.json is a local .webp that exists", () => {
+  it("every image referenced by project.json is a local release-relative .webp that exists", () => {
     const imgs = [project.logos.project.src, project.logos.developer.src, project.background, ...project.cards.map((c) => c.image)];
-    imgs.forEach((p) => { expect(p).toMatch(/^\/images\/.+\.webp$/); expect(existsSync("public" + p)).toBe(true); });
+    imgs.forEach((p) => { expect(p).toMatch(/^images\/.+\.webp$/); expect(existsSync(join("public", p))).toBe(true); });
+    expect(project.credit.mark).toBe("tvrc-mark.svg");
+    expect(existsSync(join("public", project.credit.mark))).toBe(true);
+  });
+  it("exports a portable static build with trailing slashes and relative assetPrefix", () => {
+    expect(config.output).toBe("export");
+    expect(config.trailingSlash).toBe(true);
+    expect(config.assetPrefix).toBe(".");
+    expect(config.images?.unoptimized).toBe(true);
   });
   it("TVRC link comes from project.json, not hardcoded", () => {
     expect(project.credit.href).toBe("https://thevrcompany.in");

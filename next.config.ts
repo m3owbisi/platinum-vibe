@@ -17,6 +17,9 @@ const csp = [
 ].join("; ");
 
 const config: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  assetPrefix: ".",
   reactStrictMode: true,
   poweredByHeader: false,
   productionBrowserSourceMaps: false,

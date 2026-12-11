@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/prepare-portable.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node scripts/preview.mjs",
     "lint": "eslint src tests",
     "test": "vitest run",
     "test:e2e": "playwright test"
