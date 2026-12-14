@@ -1,0 +1,790 @@
+{
+ "2-5-bhk": [
+  {
+   "id": "0-entrance",
+   "name": "Entrance",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -0.5655538341822766,
+     "pitch": 0.1742451573988255,
+     "target": "3-kitchen"
+    },
+    {
+     "yaw": -0.33977041868047486,
+     "pitch": 0.08705980040502936,
+     "target": "5-bedroom-1"
+    },
+    {
+     "yaw": 0.1692644583316696,
+     "pitch": 0.08899304923079043,
+     "target": "7-bedroom-2"
+    },
+    {
+     "yaw": 0.3456316736366354,
+     "pitch": 0.10014658432633183,
+     "target": "6-washroom-1"
+    },
+    {
+     "yaw": -1.3780497674561474,
+     "pitch": 0.19842032719022384,
+     "target": "4-study-room"
+    },
+    {
+     "yaw": 0.3269614046396523,
+     "pitch": 0.5253833145682307,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "1-living--dining",
+   "name": "Living & Dining",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -2.4714282169786674,
+     "pitch": 0.19561026481487787,
+     "target": "3-kitchen"
+    },
+    {
+     "yaw": -2.1219050303045535,
+     "pitch": 0.11316872295680369,
+     "target": "5-bedroom-1"
+    },
+    {
+     "yaw": -1.4529812404463307,
+     "pitch": 0.12921591099846808,
+     "target": "7-bedroom-2"
+    },
+    {
+     "yaw": -1.2154181845893763,
+     "pitch": 0.15426057860135423,
+     "target": "6-washroom-1"
+    },
+    {
+     "yaw": 0.15146898817905097,
+     "pitch": 0.3086027090106285,
+     "target": "2-balcony"
+    },
+    {
+     "yaw": 1.7940961800486672,
+     "pitch": 0.23587729163534732,
+     "target": "0-entrance"
+    },
+    {
+     "yaw": 2.78311134643592,
+     "pitch": 0.14959907866248834,
+     "target": "4-study-room"
+    }
+   ]
+  },
+  {
+   "id": "2-balcony",
+   "name": "Balcony",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -2.629799421157557,
+     "pitch": 0.41413927271082684,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "3-kitchen",
+   "name": "Kitchen",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -2.433622674314366,
+     "pitch": 0.4520139300742123,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "4-study-room",
+   "name": "Study Room",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 2.718264253816706,
+     "pitch": 0.6734883433323375,
+     "target": "0-entrance"
+    }
+   ]
+  },
+  {
+   "id": "5-bedroom-1",
+   "name": "Bedroom 1",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 1.0057750051386876,
+     "pitch": 0.10955936002820543,
+     "target": "1-living--dining"
+    },
+    {
+     "yaw": 1.1047645154316346,
+     "pitch": 0.0012494949368750952,
+     "target": "8-washroom-2"
+    }
+   ]
+  },
+  {
+   "id": "6-washroom-1",
+   "name": "Washroom 1",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -1.8896042369010395,
+     "pitch": 0.8225254669633397,
+     "target": "5-bedroom-1"
+    }
+   ]
+  },
+  {
+   "id": "7-bedroom-2",
+   "name": "Bedroom 2",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 1.0936385749594937,
+     "pitch": 0.08827875787748951,
+     "target": "8-washroom-2"
+    },
+    {
+     "yaw": 2.838305003675975,
+     "pitch": 0.76284940319238,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "8-washroom-2",
+   "name": "Washroom 2",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 2.5280525349763954,
+     "pitch": 1.0355554424710487,
+     "target": "7-bedroom-2"
+    }
+   ]
+  }
+ ],
+ "3-bhk": [
+  {
+   "id": "0-entrance",
+   "name": "Entrance",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 0.45818548536275117,
+     "pitch": 0.5428797192941826,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "1-living--dining",
+   "name": "Living & Dining",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 0.21950051241035773,
+     "pitch": 0.25507235399345163,
+     "target": "2-balcony"
+    },
+    {
+     "yaw": 1.2955638579002677,
+     "pitch": 0.13775558359835927,
+     "target": "4-bedroom-1"
+    },
+    {
+     "yaw": 1.3492360738850167,
+     "pitch": 0.02777618386251568,
+     "target": "6-bedroom-2"
+    },
+    {
+     "yaw": 1.6611092840596644,
+     "pitch": 0.18718855893084196,
+     "target": "3-kitchen"
+    },
+    {
+     "yaw": 1.9778846829815429,
+     "pitch": 0.06668370684019109,
+     "target": "8-bedroom-3"
+    },
+    {
+     "yaw": -3.0363314183347256,
+     "pitch": 0.7987123279797022,
+     "target": "0-entrance"
+    }
+   ]
+  },
+  {
+   "id": "2-balcony",
+   "name": "Balcony",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 3.127052471247537,
+     "pitch": 0.33189055596658434,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "3-kitchen",
+   "name": "Kitchen",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 2.0011182642723515,
+     "pitch": 0.16673812509579378,
+     "target": "9-washroom-3"
+    }
+   ]
+  },
+  {
+   "id": "4-bedroom-1",
+   "name": "Bedroom 1",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -2.287344854016702,
+     "pitch": 0.6039272718375415,
+     "target": "5-washroom-1"
+    },
+    {
+     "yaw": 0.7742531358830256,
+     "pitch": 0.525371338742902,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "5-washroom-1",
+   "name": "Washroom 1",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -2.43527315672306,
+     "pitch": 0.7347852873052787,
+     "target": "4-bedroom-1"
+    }
+   ]
+  },
+  {
+   "id": "6-bedroom-2",
+   "name": "Bedroom 2",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 2.4096254272761275,
+     "pitch": 0.23266495463371228,
+     "target": "7-washroom-2"
+    },
+    {
+     "yaw": 2.7583642923002225,
+     "pitch": 0.2540155086258711,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "7-washroom-2",
+   "name": "Washroom 2",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -2.852622179635997,
+     "pitch": 0.6910993295273915,
+     "target": "6-bedroom-2"
+    }
+   ]
+  },
+  {
+   "id": "8-bedroom-3",
+   "name": "Bedroom 3",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": 2.300234070473426,
+     "pitch": 0.4270388829409697,
+     "target": "1-living--dining"
+    }
+   ]
+  },
+  {
+   "id": "9-washroom-3",
+   "name": "Washroom 3",
+   "faceSize": 1500,
+   "levels": [
+    {
+     "tileSize": 256,
+     "size": 256,
+     "fallbackOnly": true
+    },
+    {
+     "tileSize": 512,
+     "size": 512
+    },
+    {
+     "tileSize": 512,
+     "size": 1024
+    },
+    {
+     "tileSize": 512,
+     "size": 2048
+    }
+   ],
+   "view": {
+    "pitch": 0,
+    "yaw": 0,
+    "fov": 1.5707963267948966
+   },
+   "links": [
+    {
+     "yaw": -3.011709768250327,
+     "pitch": 0.4789744960758302,
+     "target": "3-kitchen"
+    }
+   ]
+  }
+ ]
+}
